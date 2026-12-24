@@ -27,10 +27,10 @@ All 16 obligations are proved under both versions, so no result is lost. What is
 
 **2. One supplied proof does not compile.** Lean rejects the proof of `reporting_is_monotone_backwards` (`spec/pq_finality_model.crust:125`). `crust prove` then tries `by decide`, which works, so the obligation is proved, but not by the proof in the file. The committed receipt records the refusal; `EVIDENCE.md:31` does not mention it. Ending the proof with `exact ⟨h.1, h.1.1, h.1.1.1⟩` makes it compile in 4.36.0.
 
-**3. Two checks in `check.sh` cannot fail.**
+**3. Two checks in `check.sh` check less than they appear to.**
 
-- `check.sh:68` is `diff ... && echo ...`. Under `set -e` a failing `diff` on the left of `&&` does not stop the script, so two different runs would only lose a line of output.
-- `check.sh:69` compares the summary and none of the 98 raw receipts. It also writes fresh raw receipts over the committed ones, contrary to `check.sh:6`. I changed a value in `receipts/eval/QI-01.json`: the check still reported a match and silently restored the file.
+- `check.sh:68` is `diff ... && echo ...`. Under `set -e` a failing `diff` on the left of `&&` does not stop the script, so this check cannot fail: two different runs would only lose a line of output.
+- `check.sh:69` does fail on a different summary receipt, but it compares none of the 98 raw receipts. It also writes fresh raw receipts over the committed ones, contrary to `check.sh:6`. I changed a value in `receipts/eval/QI-01.json`: the check still reported a match and silently restored the file.
 
 The raw receipts themselves are fine: all 98 match a fresh run byte for byte, and `run_review.py` now compares them.
 

@@ -19,7 +19,7 @@ So a program-level fix protects balances, but not the ability to act on them. An
 
 "Once verified, an ML-DSA-44 signer is an ordinary signer. It can be the fee payer". The program ABI, CPI, PDAs and account locking do not change. Each typed signature counts as one signature for the fee and the cost model. The SIMD argues that ML-DSA-44 verifies about as fast as Ed25519; [a benchmark on the proposal](https://github.com/solana-foundation/solana-improvement-documents/pull/759#issuecomment-7785083044) found that true of an optimized verifier and 2.2 times slower for the one in the reference SDK branch. Bandwidth is not charged extra.
 
-It ships in Solana 3.0 (Agave v5.0, Firedancer v27.01), runs on the post-quantum test cluster edgenet, and has no mainnet feature gate yet. The roadmap targets February 2027.
+It ships in Solana 3.0 (Agave v5.0, Firedancer v27.01), runs on the post-quantum test cluster edgenet, and has no mainnet feature gate yet. The roadmap targets February 2027, starting with ML-DSA-44; on edgenet it is the feature "Enable V2 transactions with typed signatures", beside SIMD-0742's 8,192-byte limit (read 24 December 2026).
 
 ## The room that is left
 

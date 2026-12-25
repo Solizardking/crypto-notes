@@ -60,6 +60,12 @@ This is a model proof about the rule, not about any program that enforces it. It
 
 The practical consequence: on Solana today, the threshold designs in 000001 only become reachable if the aggregate is a *single* short signature checked by a CPI verifier, or if signatures are staged in accounts across transactions and checked off chain. That is why the shared-key rows of 000001 matter more for Solana than the "plain list" row that 000001 recommends elsewhere.
 
+## Roadmap update (2026-12-17 post)
+
+On 17 December 2026 the Solana Foundation [moved its post-quantum roadmap forward](https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus): "Solana core developers are now targeting February 2027 for both post-quantum asset security and consensus safety, moving the timeline up on asset security by a month, and on consensus safety by about nine months." The upcoming items it lists: "Agave post-quantum public testnet cluster open for teams to test" and "Post-quantum signature registry, where holders register backup keys" (December 2026); "Transaction sizes increase to 8 KB" ([SIMD-0742](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0742-increase-txv1-size-limit.md), January 2027); "Transaction sizes increase to 12 KB", "Post-quantum signatures live on mainnet, starting with ML-DSA-44" and post-quantum finality and consensus safety on mainnet ([SIMD-0772](https://github.com/solana-foundation/solana-improvement-documents/pull/772), on Alpenglow), all February 2027; and Quantumglow at the end of 2027.
+
+For this note that means points 2 and 3 above now have dates, not just proposals. [edgenet](https://edgenet.solana.com), read on 24 December 2026, runs the public test cluster `pq` with "SIMD-0742: Increase transaction v1 size limit to 8192 bytes" and "Enable V2 transactions with typed signatures" on top of every mainnet feature. Neither is active on mainnet, and the holder-facing registry the post announces was not live on mainnet as of December 2026; the mainnet registry row in the table above is a deployment of the program (per the solana-os-pq runbook), not that launch. These are targets, not measurements, so they carry no evidence label. [svm-000002](../svm-000002-pq-solana/README.md) works out what 8 KB and 12 KB do to its transaction sizes.
+
 ## Open problems
 
 - SIMD-0759 on mainnet, with wallet, SDK and indexer support for v2 transactions, and a rule for when Ed25519 alone stops authorizing.

@@ -30,11 +30,11 @@ These block a claim that Solana is quantum-ready, or that any of our designs is 
 
 The rest, in the order of the table in the [README](README.md#is-solana-quantum-ready):
 
-- **Typed signers on mainnet.** SIMD-0759 has no mainnet feature gate. Wallets, SDKs and indexers need v2 support. Hybrid (Ed25519 and ML-DSA together) and SLH-DSA signers are not specified.
-- **Room in transactions.** 362 bytes after one ML-DSA-44 signer. SIMD-0742's 8 KB is a proposal; the 12 KB step is a roadmap line.
+- **Typed signers on mainnet.** SIMD-0759 has no mainnet feature gate; the roadmap targets February 2027, and edgenet runs it. Wallets, SDKs and indexers need v2 support. Hybrid (Ed25519 and ML-DSA together) and SLH-DSA signers are not specified.
+- **Room in transactions.** 362 bytes after one ML-DSA-44 signer. SIMD-0742's 8 KB is targeted for January 2027 and active on edgenet, not on mainnet; the 12 KB step is a roadmap line for February 2027.
 - **Accounts that never act.** Dormant accounts, lost keys and keys already exposed. SIMD-0759 leaves them "to future proposals".
 - **System authorities.** Program upgrade authorities, stake and vote withdraw authorities, token mint and freeze authorities. Each is an Ed25519 key unless moved. SIMD-0772 registers ML-DSA-44 vote keys under the Ed25519 withdrawer, so registration must precede any break.
-- **Finality and liveness.** SIMD-0772 is a draft and covers safety only. Quantumglow, which covers liveness, is expected at the end of 2027. Its Ax signatures and certificates are specified in the Alpenglow whitepaper v1.2, not yet as a SIMD.
+- **Finality and liveness.** SIMD-0772 is a draft and covers safety only; the roadmap targets it for February 2027, about nine months earlier than before. Quantumglow, which covers liveness, is expected at the end of 2027. Its Ax signatures and certificates are specified in the Alpenglow whitepaper v1.2, not yet as a SIMD.
 - **Shreds and node identities.** Quantumglow's block commitment and authenticated channels need a post-quantum handshake between validators, which we have not found specified. Stake-weighted QoS still proves stake with Ed25519.
 - **Confidential balances.** No post-quantum replacement for twisted ElGamal on Solana. Ciphertexts on chain today can be read by a later quantum attacker.
 - **Pairing-based applications.** No post-quantum proof verifier with a measured Solana cost. Groth16 pools and bridges need one before Q-day, because a broken setup lets anyone withdraw.

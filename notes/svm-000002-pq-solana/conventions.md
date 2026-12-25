@@ -27,7 +27,7 @@
 |-|-:|-|-|
 | Legacy and v0 transaction | 1,232 bytes | live | [solana.com](https://solana.com/upgrades/larger-transaction-sizes) |
 | v1 transaction (SIMD-0296, SIMD-0385) | 4,096 bytes | live on mainnet since epoch 1035, 2026-09-15 | same |
-| SIMD-0742 | 8,192 bytes | proposal; targeted January 2027 | [roadmap](https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus) |
+| SIMD-0742 | 8,192 bytes | proposal; targeted January 2027; active on edgenet, not mainnet | [roadmap](https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus) |
 | "12 KB" | we take 12,288 bytes | roadmap line; targeted February 2027 | same |
 | Compute per transaction | 1,400,000 CU | live | [agave v3.1.8](https://github.com/anza-xyz/agave/blob/v3.1.8/program-runtime/src/execution_budget.rs) |
 | sBPF stack frame | 4,096 bytes | live | same |

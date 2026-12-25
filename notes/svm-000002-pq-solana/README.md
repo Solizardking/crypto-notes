@@ -61,22 +61,48 @@ These are **model proofs** about short functions that state each rule. They say 
 
 ## Is Solana quantum-ready?
 
-No claim of ours says so, and we do not think the word applies yet. The Solana Foundation's [roadmap](https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus) targets February 2027 for post-quantum signatures on mainnet and for post-quantum finality, and the end of 2027 for Quantumglow. Those are plans. Here is what would have to be true before we would call Solana quantum-ready, and where each item stands on 22 December 2026.
+No claim of ours says so, and we do not think the word applies yet. The Solana Foundation's [roadmap](https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus) targets February 2027 for post-quantum signatures on mainnet and for post-quantum finality, and the end of 2027 for Quantumglow. Those are plans. Here is what would have to be true before we would call Solana quantum-ready, and where each item stands on 24 December 2026.
 
 | Would have to be true | Status |
 |-|-|
-| A post-quantum key can authorize any transaction and pay its fee, natively | SIMD-0759 merged; on edgenet only; mainnet feature gate not assigned |
-| Transactions have room for it beside real work | 4,096 bytes live (362 left after one ML-DSA-44 signer); 8 KB proposed in SIMD-0742 |
+| A post-quantum key can authorize any transaction and pay its fee, natively | SIMD-0759 merged; on edgenet only; mainnet feature gate not assigned; roadmap targets February 2027, starting with ML-DSA-44 |
+| Transactions have room for it beside real work | 4,096 bytes live (362 left after one ML-DSA-44 signer); 8 KB (SIMD-0742) targeted January 2027 and active on edgenet; 12 KB targeted February 2027 |
 | Every account that matters has moved or committed before Ed25519 falls | Opt-in; the registry has no fixed program ID; no rule yet for accounts that never act |
 | After a cutover, Ed25519 alone authorizes nothing | No cutover is specified anywhere |
 | Programs, upgrade authorities, stake and vote accounts are under PQ keys | Not specified; SIMD-0772 registers vote keys with Ed25519 authority |
-| Finality cannot be forged | SIMD-0772 is a draft |
+| Finality cannot be forged | SIMD-0772 is a draft; roadmap targets February 2027 |
 | Liveness: blocks and votes cannot be forged | Quantumglow, end of 2027 |
 | Shreds are authenticated without Ed25519 | Quantumglow's block commitment; not specified as a SIMD |
 | Confidential balances and pairing-based apps have PQ replacements | None on Solana; [Chapters 9](09-confidential.md) and [10](10-zk-apps.md) |
 | The verifiers are conformance-tested and audited | Not yet; FIPS 206 (FN-DSA) is not final |
 
 [Chapter 13](13-open-problems.md) lists the open problems behind each row.
+
+## Roadmap update (2026-12-17 post)
+
+On 17 December 2026 the Solana Foundation [moved its post-quantum roadmap forward](https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus): "Solana core developers are now targeting February 2027 for both post-quantum asset security and consensus safety, moving the timeline up on asset security by a month, and on consensus safety by about nine months." Its upcoming items, as the post lists them:
+
+| Target | Item |
+|-|-|
+| Dec 2026 | "Agave post-quantum public testnet cluster open for teams to test" |
+| Dec 2026 | "Post-quantum signature registry, where holders register backup keys" |
+| Jan 2027 | "Transaction sizes increase to 8 KB" ([SIMD-0742](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0742-increase-txv1-size-limit.md)) |
+| Feb 2027 | "Transaction sizes increase to 12 KB" |
+| Feb 2027 | "Post-quantum signatures live on mainnet, starting with ML-DSA-44" |
+| Feb 2027 | "Solana is PQC safe with post-quantum finality and consensus safety on mainnet" ([SIMD-0772](https://github.com/solana-foundation/solana-improvement-documents/pull/772), on top of Alpenglow) |
+| End of 2027 | "Quantumglow" |
+
+The public test cluster is up. [edgenet](https://edgenet.solana.com), read on 24 December 2026, runs a cluster named `pq` whose genesis "activates every feature active on mainnet, plus" two: "SIMD-0742: Increase transaction v1 size limit to 8192 bytes" and "Enable V2 transactions with typed signatures". So 8 KB transactions and SIMD-0759 typed signers run together there, and on neither of them is there yet a mainnet activation. The holder-facing registry is listed for December 2026 and was not live on mainnet when we read the post; the [registry program](https://github.com/solana-program/pq-key-registry) we model still has no fixed program ID.
+
+What the two size steps would do to this note's figures, by arithmetic only (limit minus bytes; [code/tx_sizes.out](code/tx_sizes.out), [code/designs.out](code/designs.out)):
+
+| Limit | Room after one ML-DSA-44 signer (3,734) | Two signers' 7,468 bytes | Design C SOL transfer (3,904) | Design C, two signers (7,672) |
+|-|-:|-:|-:|-:|
+| 4,096 (v1, live) | 362 | does not fit | 192 left | does not fit |
+| 8,192 (SIMD-0742, targeted January 2027) | 4,458 | 724 left | 4,288 left | 520 left |
+| 12,288 (our reading of "12 KB", targeted February 2027) | 8,554 | 4,820 left | 8,384 left | 4,616 left |
+
+At 8,192 bytes every Design C row in [Chapter 11](11-designs.md) fits, and so do the 5,611-byte fully post-quantum vault split of Design B and a one-write SLH-DSA-128s stage in Design D. At 12,288 bytes three ML-DSA-44 signers' 11,202 bytes would leave 1,086 for everything else. These are dates and sums, not measurements: nothing in this section is live on mainnet as of 24 December 2026, and none of it changes a proof or an evidence label.
 
 ## Contents
 
